@@ -94,14 +94,13 @@ label.ck input:checked::before{transform:translateX(16px)}
 <button class="go" data-go="D" aria-pressed="false"><span class="dot"></span><span><span class="go-name">D · Kurumparam</span><span class="go-meta">100 acres · Tamil Nadu</span></span></button></div>
 <div id="site"><h3>Pick a land</h3><p class="site-hint">Click a button above or a plot on the map. Each land shows how accurate its position is.</p></div></section>
 <section class="sec"><h2>Layers</h2><select id="base" aria-label="Basemap"><option value="sat" selected>Satellite with roads and labels</option><option value="osm">Street map</option></select>
-<label class="ck">Land boundaries<input type="checkbox" role="switch" id="lyPlot" checked></label>
-<label class="ck">Resort candidate places R1–R6<input type="checkbox" role="switch" id="lyCand"></label></section>
+<label class="ck">Land boundaries<input type="checkbox" role="switch" id="lyPlot" checked></label></section>
 <section class="sec"><h2>Measure on the imagery</h2><div class="measure-row"><button id="mbtn" aria-pressed="false">Measure distance / area</button><button id="mclr">Clear</button></div></section>
-<section class="sec"><p class="foot">In 3D, Vanur and Kurumparam show a concept robot factory plan (assembly halls, SMT clean room, robot test bay, warehouse, admin and training), and Thengaithittu shows a G+3 hotel block. Click any building for its name. Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
+<section class="sec"><p class="foot">In 3D, Thengaithittu shows a concept G+3 hotel block. Click it for its name. Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
 <p class="dl-row"><a class="pill-btn" href="land-evaluation.kml" download>Download for Google Earth (KML)</a></p></section>
 </aside>
 <div id="wrap"><div id="map"></div><div id="coord"></div><div id="mout" role="status"></div>
-<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot e"></span>E · Auroville, ECR</li><li><span class="dot f"></span>F · Kalapet beach</li><li><span class="dot mass"></span>Robot factory plan, 3D (Vanur, Kurumparam)</li><li><span class="dot cand"></span>Resort candidates R1–R6</li></ul></div>
+<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot e"></span>E · Auroville, ECR</li><li><span class="dot f"></span>F · Kalapet beach</li><li><span class="dot mass"></span>Hotel concept, 3D (Thengaithittu)</li></ul></div>
 <div id="warn" hidden>Map imagery couldn't load. Check your internet connection and refresh.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -130,28 +129,10 @@ function plotPoly(s){if(s.id==='C'){const r=fmbEN.map(([e,n])=>off(s.lat,s.lon,e
 const F=(geom,props)=>({type:'Feature',geometry:geom,properties:props});
 const plots={type:'FeatureCollection',features:SITES.map(s=>F({type:'Polygon',coordinates:[plotPoly(s)]},{id:s.id,name:s.id+' · '+s.name,color:s.color}))};
 const pts={type:'FeatureCollection',features:SITES.map(s=>F({type:'Point',coordinates:[s.lon,s.lat]},{id:s.id,label:s.id+' · '+s.name.split(',')[0].split(' T.S')[0],color:s.color}))};
-const A=SITES[0],C=SITES[2];
-const D=SITES.find(x=>x.id==='D');
+const C=SITES[2];
 const mass={type:'FeatureCollection',features:[
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,5,25,90,60)]},{h:14,c:'#dfe5ea',n:'Robot assembly hall 90 × 60 m: robot cells and assembly lines'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,85,25,40,30)]},{h:9,c:'#bfdbfe',n:'Electronics and SMT clean room 40 × 30 m'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,5,-35,50,28)]},{h:10,c:'#c7d2fe',n:'Robot test and calibration bay 50 × 28 m'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,85,-30,40,30)]},{h:11,c:'#e7c27a',n:'Parts and spares warehouse 40 × 30 m'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-65,-50,30,20)]},{h:9,c:'#f4efe6',n:'Admin and robot training centre'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-65,10,40,20)]},{h:4,c:'#94a3b8',n:'Solar car-park canopy'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-90,90,10,8)]},{h:4,c:'#d9622b',n:'Transformer yard'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-40,70,40,30)]},{h:.4,c:'#6b6b6b',n:'Truck and trailer yard'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-110,90,150,80)]},{h:16,c:'#dfe5ea',n:'Robot manufacturing hall 1, 150 × 80 m'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,90,90,150,80)]},{h:16,c:'#dfe5ea',n:'Robot manufacturing hall 2, 150 × 80 m'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-10,-60,70,40)]},{h:12,c:'#c7d2fe',n:'Robot R&D and test centre 70 × 40 m'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,160,-130,100,50)]},{h:12,c:'#e7c27a',n:'Central warehouse 100 × 50 m'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-170,-130,50,25)]},{h:15,c:'#f4efe6',n:'Admin and training block'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,0,230,120,40)]},{h:.4,c:'#6b6b6b',n:'Truck and trailer yard'}),
- F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-250,230,20,15)]},{h:5,c:'#d9622b',n:'Substation'}),
  F({type:'Polygon',coordinates:[rect(C.lat,C.lon,-12,48,50,16)]},{h:13,c:'#f4efe6',n:'Boutique block G+3'}),
  F({type:'Polygon',coordinates:[rect(C.lat,C.lon,20,34,16,24)]},{h:13,c:'#f4efe6',n:'Boutique wing G+3'})]};
-const CAND=[[1,11.957,79.843,5.0,'North Pondicherry coast','Puducherry'],[2,11.8944,79.8241,4.8,'Veerampattinam coast','Puducherry'],[3,12.0347,79.8645,4.5,'Kalapet coast','Puducherry'],[4,11.992,79.853,4.7,'Kottakuppam–Chinna Mudaliarchavady','Tamil Nadu'],[5,12.072,79.887,4.0,'Anumandai, south of Koonimedu','Tamil Nadu'],[6,11.992,79.817,4.0,'Auroville inland belt','Tamil Nadu']];
-const cands={type:'FeatureCollection',features:CAND.map(c=>F({type:'Point',coordinates:[c[2],c[1]]},{label:'R'+c[0],name:c[4],score:c[3],j:c[5]}))};
 const LM=[['Pondicherry',11.934,79.83],['Auroville (Matrimandir)',12.0072,79.8107],['Puducherry airport',11.9667,79.8144],['Puducherry railway station',11.925,79.8281]];
 const lms={type:'FeatureCollection',features:LM.map(l=>F({type:'Point',coordinates:[l[2],l[1]]},{label:l[0]}))};
 
@@ -172,21 +153,18 @@ map.addControl(new maplibregl.ScaleControl({unit:'metric',maxWidth:140}),'bottom
 let tileErr=0;map.on('error',e=>{if(e&&e.sourceId&&++tileErr===6)document.getElementById('warn').hidden=false});
 map.on('load',()=>{
  map.addSource('plots',{type:'geojson',data:plots});map.addSource('pts',{type:'geojson',data:pts});
- map.addSource('mass',{type:'geojson',data:mass});map.addSource('cands',{type:'geojson',data:cands});map.addSource('lms',{type:'geojson',data:lms});
+ map.addSource('mass',{type:'geojson',data:mass});map.addSource('lms',{type:'geojson',data:lms});
  map.addLayer({id:'plot-fill',type:'fill',source:'plots',paint:{'fill-color':['get','color'],'fill-opacity':.18}});
  map.addLayer({id:'plot-line',type:'line',source:'plots',paint:{'line-color':['get','color'],'line-width':3}});
  map.addLayer({id:'mass',type:'fill-extrusion',source:'mass',layout:{visibility:'none'},paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92}});
- map.addLayer({id:'cand',type:'circle',source:'cands',layout:{visibility:'none'},paint:{'circle-radius':8,'circle-color':'#ffcf3f','circle-stroke-color':'#5a4100','circle-stroke-width':2}});
  map.addLayer({id:'pts',type:'circle',source:'pts',paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,7,15,5],'circle-color':['get','color'],'circle-stroke-color':'#fff','circle-stroke-width':2.5}});
  // HTML labels (no glyph server needed)
  const lab=(f,cls)=>{const d=document.createElement('div');d.className='lab '+cls;d.textContent=f.properties.label;if(f.properties.color)d.style.borderColor=f.properties.color;return new maplibregl.Marker({element:d,anchor:'left',offset:[12,0]}).setLngLat(f.geometry.coordinates).addTo(map)};
  pts.features.forEach(f=>lab(f,'site'));
- window.__candLabels=cands.features.map(f=>{const m=lab(f,'cand');m.getElement().style.display='none';return m});
  lms.features.forEach(f=>lab(f,'lm'));
  ['plot-fill','pts'].forEach(l=>map.on('click',l,e=>{const id=e.features[0].properties.id;select(id)}));
- map.on('click','cand',e=>{const p=e.features[0].properties;new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${p.label} · ${p.name}</b><br>Resort score ${(+p.score).toFixed(1)} / 5<br>${p.j} (approximate)`).addTo(map)});
  map.on('click','mass',e=>{if(!measuring)new maplibregl.Popup().setLngLat(e.lngLat).setText(e.features[0].properties.n+' (concept massing)').addTo(map)});
- ['plot-fill','pts','cand'].forEach(l=>{map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')});
+ ['plot-fill','pts'].forEach(l=>{map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')});
  initMeasure();
 });
 // coordinates readout
@@ -208,7 +186,6 @@ function set3d(on){t3.setAttribute('aria-pressed',on);t2.setAttribute('aria-pres
 t3.onclick=()=>set3d(true);t2.onclick=()=>set3d(false);
 // basemap + layers
 document.getElementById('base').onchange=e=>{const v=e.target.value;map.setLayoutProperty('sat','visibility',v==='sat'?'visible':'none');map.setLayoutProperty('osm','visibility',v==='osm'?'visible':'none');map.setLayoutProperty('rds','visibility',v==='sat'?'visible':'none');map.setLayoutProperty('lbl','visibility',v==='sat'?'visible':'none')};
-document.getElementById('lyCand').onchange=e=>{map.setLayoutProperty('cand','visibility',e.target.checked?'visible':'none');__candLabels.forEach(m=>m.getElement().style.display=e.target.checked?'':'none')};
 document.getElementById('lyPlot').onchange=e=>{['plot-fill','plot-line'].forEach(l=>map.setLayoutProperty(l,'visibility',e.target.checked?'visible':'none'))};
 // measure tool
 let measuring=false,mp=[];
