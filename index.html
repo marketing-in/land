@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live land map: Vanur, Koonimedu, Thengaithittu, Kurumparam</title>
-<meta name="description" content="Satellite imagery and 3D terrain, with four lands drawn in real coordinates">
+<title>Live land map: six lands around Pondicherry</title>
+<meta name="description" content="Satellite imagery and 3D terrain, with six lands drawn in real coordinates">
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--coral:#ff5a36;--coral-tint:#fff1ed;--siteA:#8b5cf6;--siteB:#3b82f6;--siteC:#10b981;--siteD:#f59e0b;--cand:#facc15;--note:#fef9c3;--card-shadow:0 12px 32px -10px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.08);--font-ui:Manrope,system-ui,sans-serif}
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--coral:#ff5a36;--coral-tint:#fff1ed;--siteA:#8b5cf6;--siteB:#3b82f6;--siteC:#10b981;--siteD:#f59e0b;--siteE:#ec4899;--siteF:#06b6d4;--cand:#facc15;--note:#fef9c3;--card-shadow:0 12px 32px -10px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.08);--font-ui:Manrope,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
 body{font:15px/1.5 var(--font-ui);background:var(--soft);color:var(--ink)}
@@ -26,7 +26,7 @@ h2{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 .go{display:grid;grid-template-columns:10px minmax(0,1fr);align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 14px 9px 12px;text-align:left;background:#fff;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;cursor:pointer}
 .go[aria-pressed=true]{border-left-color:var(--coral);background:var(--coral-tint);border-top-color:#ffd6cc;border-right-color:#ffd6cc;border-bottom-color:#ffd6cc}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
-[data-go=A] .dot,.dot.a{background:var(--siteA)}[data-go=B] .dot,.dot.b{background:var(--siteB)}[data-go=C] .dot,.dot.c{background:var(--siteC)}[data-go=D] .dot,.dot.d{background:var(--siteD)}
+[data-go=A] .dot,.dot.a{background:var(--siteA)}[data-go=B] .dot,.dot.b{background:var(--siteB)}[data-go=C] .dot,.dot.c{background:var(--siteC)}[data-go=D] .dot,.dot.d{background:var(--siteD)}[data-go=E] .dot,.dot.e{background:var(--siteE)}[data-go=F] .dot,.dot.f{background:var(--siteF)}
 .go-name{display:block;font-weight:700;font-size:14.5px;line-height:1.3}
 .go-meta{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
 .text-btn{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
@@ -34,7 +34,7 @@ h2{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 #site{margin-top:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
 #site h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;font-weight:800;line-height:1.3;color:var(--ink)!important}
 #site h3.site-title::before{content:"";width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--muted)}
-#site h3[style*="b48cff"]::before{background:var(--siteA)}#site h3[style*="6fb7ff"]::before{background:var(--siteB)}#site h3[style*="5fd3a6"]::before{background:var(--siteC)}#site h3[style*="f59e0b"]::before{background:var(--siteD)}
+#site h3[style*="b48cff"]::before{background:var(--siteA)}#site h3[style*="6fb7ff"]::before{background:var(--siteB)}#site h3[style*="5fd3a6"]::before{background:var(--siteC)}#site h3[style*="f59e0b"]::before{background:var(--siteD)}#site h3[style*="ec4899"]::before{background:var(--siteE)}#site h3[style*="06b6d4"]::before{background:var(--siteF)}
 .site-hint{margin:0;font-size:13.5px;color:var(--muted)}
 #site dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);margin:0;font-size:13.5px}
 #site dt,#site dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
@@ -83,23 +83,25 @@ label.ck input:checked::before{transform:translateX(16px)}
 
 </style></head><body>
 <aside>
-<header class="card-head"><h1>Live land map</h1><p class="sub">Satellite imagery and 3D terrain, with four lands drawn in real coordinates</p></header>
+<header class="card-head"><h1>Live land map</h1><p class="sub">Satellite imagery and 3D terrain, with six lands drawn in real coordinates</p></header>
 <section class="sec"><h2>View</h2><div class="pill-toggle"><button id="t2d" aria-pressed="true">2D satellite</button><button id="t3d" aria-pressed="false">3D terrain</button></div></section>
-<section class="sec"><div class="sec-head"><h2>Go to</h2><button class="text-btn" data-go="all" aria-pressed="true">All</button></div><div class="go-list">
+<section class="sec"><div class="sec-head"><h2>Go to · south to north</h2><button class="text-btn" data-go="all" aria-pressed="true">All</button></div><div class="go-list">
+<button class="go" data-go="C" aria-pressed="false"><span class="dot"></span><span><span class="go-name">C · Thengaithittu</span><span class="go-meta">2.06 acres · Puducherry</span></span></button>
+<button class="go" data-go="E" aria-pressed="false"><span class="dot"></span><span><span class="go-name">E · Auroville, near ECR</span><span class="go-meta">About 2 acres · Tamil Nadu</span></span></button>
+<button class="go" data-go="F" aria-pressed="false"><span class="dot"></span><span><span class="go-name">F · Kalapet beach front</span><span class="go-meta">4.5 acres · Puducherry</span></span></button>
 <button class="go" data-go="A" aria-pressed="false"><span class="dot"></span><span><span class="go-name">A · Vanur</span><span class="go-meta">18 acres · Tamil Nadu</span></span></button>
 <button class="go" data-go="B" aria-pressed="false"><span class="dot"></span><span><span class="go-name">B · Koonimedu</span><span class="go-meta">7 acres · Tamil Nadu</span></span></button>
-<button class="go" data-go="C" aria-pressed="false"><span class="dot"></span><span><span class="go-name">C · Thengaithittu</span><span class="go-meta">2.06 acres · Puducherry</span></span></button>
 <button class="go" data-go="D" aria-pressed="false"><span class="dot"></span><span><span class="go-name">D · Kurumparam</span><span class="go-meta">100 acres · Tamil Nadu</span></span></button></div>
 <div id="site"><h3>Pick a land</h3><p class="site-hint">Click a button above or a plot on the map. Each land shows how accurate its position is.</p></div></section>
 <section class="sec"><h2>Layers</h2><select id="base" aria-label="Basemap"><option value="sat" selected>Satellite with roads and labels</option><option value="osm">Street map</option></select>
 <label class="ck">Land boundaries<input type="checkbox" role="switch" id="lyPlot" checked></label>
 <label class="ck">Resort candidate places R1–R6<input type="checkbox" role="switch" id="lyCand"></label></section>
 <section class="sec"><h2>Measure on the imagery</h2><div class="measure-row"><button id="mbtn" aria-pressed="false">Measure distance / area</button><button id="mclr">Clear</button></div></section>
-<section class="sec"><p class="foot">In 3D, the buildings are concept massing: a 118 × 62 m shed at Vanur and a G+3 block at Thengaithittu. Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
+<section class="sec"><p class="foot">In 3D, Vanur and Kurumparam show a concept robot factory plan (assembly halls, SMT clean room, robot test bay, warehouse, admin and training), and Thengaithittu shows a G+3 hotel block. Click any building for its name. Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
 <p class="dl-row"><a class="pill-btn" href="land-evaluation.kml" download>Download for Google Earth (KML)</a></p></section>
 </aside>
 <div id="wrap"><div id="map"></div><div id="coord"></div><div id="mout" role="status"></div>
-<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot mass"></span>Concept massing (3D)</li><li><span class="dot cand"></span>Resort candidates R1–R6</li></ul></div>
+<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot e"></span>E · Auroville, ECR</li><li><span class="dot f"></span>F · Kalapet beach</li><li><span class="dot mass"></span>Robot factory plan, 3D (Vanur, Kurumparam)</li><li><span class="dot cand"></span>Resort candidates R1–R6</li></ul></div>
 <div id="warn" hidden>Map imagery couldn't load. Check your internet connection and refresh.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -115,7 +117,11 @@ const SITES=[
  {id:'C',name:'Thengaithittu T.S. 77/3',area:'2.06 acres (0.8346 ha)',lat:11.9122,lon:79.8194,color:'#5fd3a6',state:'Puducherry',
   acc:'Shape and dimensions are exact from the FMB sketch. Position is village level, so the shape may be away from the real parcel.',use:'Boutique hotel or residential'},
  {id:'D',name:'Kurumparam',area:'100 acres (40.47 ha)',lat:12.224263,lon:79.891625,color:'#f59e0b',state:'Tamil Nadu (Marakkanam area)',
-  acc:'Centre point from your Google Maps pin. Boundary: not surveyed. The square shows true area only. The pin sits beside a stream and a forest road, so check reserve-forest and stream setbacks.',use:'Large campus, factory or resort (to be decided)',side:636}];
+  acc:'Centre point from your Google Maps pin. Boundary: not surveyed. The square shows true area only. The pin sits beside a stream and a forest road, so check reserve-forest and stream setbacks.',use:'Large campus, factory or resort (to be decided)',side:636},
+ {id:'E',name:'Auroville, near ECR (Bommayapalayam)',area:'About 2 acres: 52 cents (22,672 sq ft) plus adjoining 27 cents and 1.25 acres',lat:11.991606,lon:79.845698,color:'#ec4899',state:'Tamil Nadu',
+  acc:'Centre point from the seller\'s Google Maps pin. Boundary: not surveyed. The square shows the true 2-acre area only. Listing says 200 m from Pondy ECR road, corner road frontage.',use:'Resort or hotel',side:91},
+ {id:'F',name:'Kalapet beach front',area:'4.5 acres (1.82 ha)',lat:12.033715,lon:79.868667,color:'#06b6d4',state:'Puducherry',
+  acc:'Centre point from the seller\'s Google Maps pin. Boundary: not surveyed. The square shows true area only. Beach facing with beach access, so check the CRZ zone and High Tide Line before planning buildings.',use:'Beach resort',side:135}];
 // FMB 77/3 (pixel trace, 0.209 m/px, north up assumed)
 const FMB=[[76,101],[420,103],[632,95],[525,205],[418,470],[408,775],[248,745],[338,532],[348,483],[190,459],[155,522],[62,537],[70,490],[80,393]];
 let cx=0,cy=0;FMB.forEach(([x,y])=>{cx+=x;cy+=y});cx/=FMB.length;cy/=FMB.length;
@@ -125,11 +131,23 @@ const F=(geom,props)=>({type:'Feature',geometry:geom,properties:props});
 const plots={type:'FeatureCollection',features:SITES.map(s=>F({type:'Polygon',coordinates:[plotPoly(s)]},{id:s.id,name:s.id+' · '+s.name,color:s.color}))};
 const pts={type:'FeatureCollection',features:SITES.map(s=>F({type:'Point',coordinates:[s.lon,s.lat]},{id:s.id,label:s.id+' · '+s.name.split(',')[0].split(' T.S')[0],color:s.color}))};
 const A=SITES[0],C=SITES[2];
+const D=SITES.find(x=>x.id==='D');
 const mass={type:'FeatureCollection',features:[
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,10,20,118,62)]},{h:19,c:'#dfe5ea',n:'Assembly shed 118 × 62 m, 19 m high bay'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-60,-50,30,20)]},{h:9,c:'#e7c27a',n:'Admin block'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-80,75,10,8)]},{h:4,c:'#d9622b',n:'Transformer yard'}),
- F({type:'Polygon',coordinates:[rect(A.lat,A.lon,55,-55,40,30)]},{h:.4,c:'#6b6b6b',n:'Trailer yard'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,5,25,90,60)]},{h:14,c:'#dfe5ea',n:'Robot assembly hall 90 × 60 m: robot cells and assembly lines'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,85,25,40,30)]},{h:9,c:'#bfdbfe',n:'Electronics and SMT clean room 40 × 30 m'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,5,-35,50,28)]},{h:10,c:'#c7d2fe',n:'Robot test and calibration bay 50 × 28 m'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,85,-30,40,30)]},{h:11,c:'#e7c27a',n:'Parts and spares warehouse 40 × 30 m'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-65,-50,30,20)]},{h:9,c:'#f4efe6',n:'Admin and robot training centre'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-65,10,40,20)]},{h:4,c:'#94a3b8',n:'Solar car-park canopy'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-90,90,10,8)]},{h:4,c:'#d9622b',n:'Transformer yard'}),
+ F({type:'Polygon',coordinates:[rect(A.lat,A.lon,-40,70,40,30)]},{h:.4,c:'#6b6b6b',n:'Truck and trailer yard'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-110,90,150,80)]},{h:16,c:'#dfe5ea',n:'Robot manufacturing hall 1, 150 × 80 m'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,90,90,150,80)]},{h:16,c:'#dfe5ea',n:'Robot manufacturing hall 2, 150 × 80 m'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-10,-60,70,40)]},{h:12,c:'#c7d2fe',n:'Robot R&D and test centre 70 × 40 m'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,160,-130,100,50)]},{h:12,c:'#e7c27a',n:'Central warehouse 100 × 50 m'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-170,-130,50,25)]},{h:15,c:'#f4efe6',n:'Admin and training block'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,0,230,120,40)]},{h:.4,c:'#6b6b6b',n:'Truck and trailer yard'}),
+ F({type:'Polygon',coordinates:[rect(D.lat,D.lon,-250,230,20,15)]},{h:5,c:'#d9622b',n:'Substation'}),
  F({type:'Polygon',coordinates:[rect(C.lat,C.lon,-12,48,50,16)]},{h:13,c:'#f4efe6',n:'Boutique block G+3'}),
  F({type:'Polygon',coordinates:[rect(C.lat,C.lon,20,34,16,24)]},{h:13,c:'#f4efe6',n:'Boutique wing G+3'})]};
 const CAND=[[1,11.957,79.843,5.0,'North Pondicherry coast','Puducherry'],[2,11.8944,79.8241,4.8,'Veerampattinam coast','Puducherry'],[3,12.0347,79.8645,4.5,'Kalapet coast','Puducherry'],[4,11.992,79.853,4.7,'Kottakuppam–Chinna Mudaliarchavady','Tamil Nadu'],[5,12.072,79.887,4.0,'Anumandai, south of Koonimedu','Tamil Nadu'],[6,11.992,79.817,4.0,'Auroville inland belt','Tamil Nadu']];
@@ -177,7 +195,7 @@ const cr=document.getElementById('coord');map.on('mousemove',e=>{cr.textContent=
 const panel=document.getElementById('site');
 function select(id){const s=SITES.find(x=>x.id===id);document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===id));
  const is3d=document.getElementById('t3d').getAttribute('aria-pressed')==='true';
- map.flyTo({center:[s.lon,s.lat],zoom:id==='C'?17.6:id==='A'?16.6:id==='D'?15.5:16.4,pitch:is3d?62:0,bearing:is3d?-25:0,duration:2200,essential:true});
+ map.flyTo({center:[s.lon,s.lat],zoom:id==='C'?17.6:id==='A'?16.6:id==='D'?15.5:id==='E'?17.8:id==='F'?17.3:16.4,pitch:is3d?62:0,bearing:is3d?-25:0,duration:2200,essential:true});
  const g=`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`,ge=`https://earth.google.com/web/@${s.lat},${s.lon},10a,800d,35y,0h,45t,0r`;
  panel.innerHTML=`<h3 class="site-title" style="color:${s.color}">${s.id} · ${s.name}</h3><dl class="site-dl"><dt>Area</dt><dd>${s.area}</dd><dt>State</dt><dd>${s.state}</dd><dt>Best use</dt><dd>${s.use}</dd><dt>Position</dt><dd>${s.lat.toFixed(5)} N, ${s.lon.toFixed(5)} E</dd></dl><p class="acc">${s.acc}</p><div class="links"><button type="button" id="cp">Copy coordinates</button><a href="${g}" target="_blank" rel="noopener">Google Maps</a><a href="${ge}" target="_blank" rel="noopener">Google Earth 3D</a></div>`;
  document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(s.lat.toFixed(5)+', '+s.lon.toFixed(5));e.target.textContent='Copied'}catch{e.target.textContent=s.lat.toFixed(5)+', '+s.lon.toFixed(5)}}}
