@@ -96,11 +96,11 @@ label.ck input:checked::before{transform:translateX(16px)}
 <section class="sec"><h2>Layers</h2><select id="base" aria-label="Basemap"><option value="sat" selected>Satellite with roads and labels</option><option value="osm">Street map</option></select>
 <label class="ck">Land boundaries<input type="checkbox" role="switch" id="lyPlot" checked></label></section>
 <section class="sec"><h2>Measure on the imagery</h2><div class="measure-row"><button id="mbtn" aria-pressed="false">Measure distance / area</button><button id="mclr">Clear</button></div></section>
-<section class="sec"><p class="foot">In 3D, Thengaithittu shows a concept G+3 hotel block. Click it for its name. Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
+<section class="sec"><p class="foot">Terrain is shown at 2× height because this coast is very flat. To check the CRZ setback at Koonimedu, measure from the wet sand line to the plot on the imagery. The approved CZMP map is the legal reference.</p>
 <p class="dl-row"><a class="pill-btn" href="land-evaluation.kml" download>Download for Google Earth (KML)</a></p></section>
 </aside>
 <div id="wrap"><div id="map"></div><div id="coord"></div><div id="mout" role="status"></div>
-<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot e"></span>E · Auroville, ECR</li><li><span class="dot f"></span>F · Kalapet beach</li><li><span class="dot mass"></span>Hotel concept, 3D (Thengaithittu)</li></ul></div>
+<div class="legend"><h2>Legend</h2><ul><li><span class="dot a"></span>A · Vanur</li><li><span class="dot b"></span>B · Koonimedu</li><li><span class="dot c"></span>C · Thengaithittu</li><li><span class="dot d"></span>D · Kurumparam</li><li><span class="dot e"></span>E · Auroville, ECR</li><li><span class="dot f"></span>F · Kalapet beach</li></ul></div>
 <div id="warn" hidden>Map imagery couldn't load. Check your internet connection and refresh.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -129,10 +129,7 @@ function plotPoly(s){if(s.id==='C'){const r=fmbEN.map(([e,n])=>off(s.lat,s.lon,e
 const F=(geom,props)=>({type:'Feature',geometry:geom,properties:props});
 const plots={type:'FeatureCollection',features:SITES.map(s=>F({type:'Polygon',coordinates:[plotPoly(s)]},{id:s.id,name:s.id+' · '+s.name,color:s.color}))};
 const pts={type:'FeatureCollection',features:SITES.map(s=>F({type:'Point',coordinates:[s.lon,s.lat]},{id:s.id,label:s.id+' · '+s.name.split(',')[0].split(' T.S')[0],color:s.color}))};
-const C=SITES[2];
-const mass={type:'FeatureCollection',features:[
- F({type:'Polygon',coordinates:[rect(C.lat,C.lon,-12,48,50,16)]},{h:13,c:'#f4efe6',n:'Boutique block G+3'}),
- F({type:'Polygon',coordinates:[rect(C.lat,C.lon,20,34,16,24)]},{h:13,c:'#f4efe6',n:'Boutique wing G+3'})]};
+const mass={type:'FeatureCollection',features:[]};
 const LM=[['Pondicherry',11.934,79.83],['Auroville (Matrimandir)',12.0072,79.8107],['Puducherry airport',11.9667,79.8144],['Puducherry railway station',11.925,79.8281]];
 const lms={type:'FeatureCollection',features:LM.map(l=>F({type:'Point',coordinates:[l[2],l[1]]},{label:l[0]}))};
 
